@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff1f7">
+<title>A Little Sorry for You 💗</title>
+<style>
+*{box-sizing:border-box}html{min-height:100%;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;overflow-x:hidden;font-family:Arial,Helvetica,sans-serif;color:#593448;background:linear-gradient(145deg,#fff0f6,#f4edff 55%,#eaf8ff)}
+#floaties{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.float{position:absolute;bottom:-50px;opacity:.72;font-size:25px;animation:up linear infinite}
+@keyframes up{to{transform:translateY(-115vh) rotate(360deg);opacity:0}}
+main{position:relative;z-index:1;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:22px 14px}
+.card{width:100%;max-width:690px;padding:32px 24px;border:1px solid #fff;border-radius:28px;background:rgba(255,255,255,.9);box-shadow:0 16px 48px #b45b8b2b;text-align:center;animation:appear .65s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.eyebrow{font-size:11px;letter-spacing:1.7px;text-transform:uppercase;color:#b85d88;font-weight:800}
+h1{margin:14px 0;color:#df3d81;font-size:clamp(38px,10vw,66px);line-height:1.03}
+p{margin:14px 0;font-size:clamp(16px,4.2vw,19px);line-height:1.65}
+.hero{display:inline-block;font-size:58px;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(6deg)}}
+.question{margin:25px 0 15px;font-size:20px;font-weight:800}
+.buttons{min-height:64px;margin:8px auto;display:flex;justify-content:center;align-items:center;gap:13px;flex-wrap:wrap}
+button{min-height:50px;padding:15px 23px;border:0;border-radius:999px;font:800 16px Arial,sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#yes{position:relative;z-index:2;color:white;background:linear-gradient(135deg,#ff78ad,#e83e83);box-shadow:0 8px 20px #e83e8347;transition:transform .22s}
+#no{color:#98627c;background:white;border:1px solid #f0c5d9;transition:transform .22s}
+.hint{margin-top:17px;color:#98788a;font-size:13px}.hidden{display:none!important}
+.poem{margin:22px 0;padding:19px 12px;border-radius:19px;border:1px dashed #efa3c4;background:#fff4f9;color:#b83d78;font-size:clamp(18px,4.8vw,23px);font-weight:800;line-height:1.8}
+footer{margin-top:20px;color:#a47d91;font-size:12px}
+@media(max-width:360px){.card{padding:25px 16px}.buttons{gap:8px}button{padding:13px 18px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="floaties" aria-hidden="true"></div>
+<main>
+<section class="card" id="apologyPage">
+<div class="eyebrow">A very official notice from a silly person</div><div class="hero">🥺💗</div>
+<h1>I'm sorryyy!</h1>
+<p>I reviewed my behaviour, called an emergency meeting inside my head, and reached one very important conclusion…</p>
+<p><strong>You deserved better than whatever silly thing I did.</strong><br>I'm genuinely sorry. No excuses, no drama — just me admitting I messed up. I hope I can make it right. 🌷</p>
+<div class="question">Tumi ki amar sorry accept korso? 🥹</div>
+<div class="buttons"><button id="yes" type="button">Yes, accepted 💖</button><button id="no" type="button">No 😤</button></div>
+<div class="hint" id="hint">No চাপ দিতেই পারো! I’ll still mean my apology. 💌</div>
+</section>
+<section class="card hidden" id="thankYouPage">
+<div class="eyebrow">Peace treaty successfully delivered</div><div class="hero">🎉🐻💐</div>
+<h1>Yayyy! Thank you!</h1>
+<p>Officially sending you one giant virtual hug, three chocolates, and a lifetime supply of silly smiles. 🍫</p>
+<div class="poem">“Potol er moto chokh tomar,<br>Colgate fail hashi,<br>Ek bare hok ar 10 bare,<br>Ami tomake ragate bhalobashi! 😭💗”</div>
+<p>But jokes apart — tomar mon kharap korle amar-o bhalo lage na. I’ll try to understand you better, listen properly, and not repeat the same mistake.</p>
+<p><strong>Truce? 🤝</strong> Sending a little flower-powered happiness your way! 🌸</p>
+<p>✨ 💗 ✨ 🦋 ✨ 💗 ✨</p><footer>Made with apologies, affection & a suspicious amount of pink.</footer>
+</section>
+</main>
+<script>
+(function(){
+var bg=document.getElementById('floaties'),icons=['💗','💕','🌸','✨','🦋','🌷'];
+for(var i=0;i<18;i++){var e=document.createElement('span');e.className='float';e.textContent=icons[i%icons.length];e.style.left=(i*5.7)+'%';e.style.animationDuration=(9+(i%7)*1.4)+'s';e.style.animationDelay=(-((i*1.7)%13))+'s';bg.appendChild(e)}
+var yes=document.getElementById('yes'),no=document.getElementById('no'),hint=document.getElementById('hint'),n=0;
+var lines=['Ektu bhebe dekho na? 🥺','Awww, aro ekta chance? 🌷','No button-ta lojja pacche 😭','Yes button is getting confident… 💗','Okay, last little nudge! 🦋'];
+no.addEventListener('click',function(){n++;yes.style.transform='scale('+Math.min(1+n*.30,4.8)+')';no.style.transform='scale('+Math.max(.15,1-n*.15)+')';hint.textContent=lines[Math.min(n-1,lines.length-1)];if(n>=6){no.style.display='none';yes.style.position='fixed';yes.style.left='0';yes.style.top='0';yes.style.width='100%';yes.style.height='100%';yes.style.minHeight='100vh';yes.style.borderRadius='0';yes.style.transform='none';yes.style.fontSize='clamp(25px,7vw,42px)';yes.textContent='TAP TO ACCEPT MY SORRY 💖'}});
+yes.addEventListener('click',function(){document.getElementById('apologyPage').classList.add('hidden');document.getElementById('thankYouPage').classList.remove('hidden');window.scrollTo(0,0);for(var j=0;j<12;j++){var f=document.createElement('span');f.className='float';f.textContent=['💖','🎉','🌸','✨'][j%4];f.style.left=(j*8)+'%';f.style.animationDuration='5s';bg.appendChild(f)}});
+})();
+</script>
+</body></html>
